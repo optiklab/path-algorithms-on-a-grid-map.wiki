@@ -58,18 +58,106 @@ Next, you will be provided with two natural numbers: T and D (T â‰¤ 100,000, D â
 
 Your task is to visualize the map and the optimal routes using the SFML graphics library.
 
+# Classes hierarchy
 
-![1](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_0.jpg)
+I'm fun of maps represented as a grid of cells. Thus, I prefer to render all the results and map itself as a grid on cell by cell basis.
 
+There is also option to execute path search right on grid without using any additional data structure (and I have implemented this as well for the learning purposes: see in code).
 
-![2](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_1.jpg)
+But because of a grid, it is easy to represent map as a graph using one way or other. I prefer to use adjacency list of cells for most of the algorithms like BFS, Dijkstra's and A-Star. For algorithms like Bellman-Ford it may make sense to use Edges List instead of Adjacency List. That's why if you explore the codebase then you will find all of it and they all are working examples.
 
-![3](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_2.jpg)
+![Picture 1. Graphs representation classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_5.jpg)
 
-![4](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_3.jpg)
+To split the logic and responsibility I have a Navigator entity that is responsible for executing path finding according to the orders and tasks configuration that is specified via AppConfig file and related map files.
 
+![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg)
 
-![5](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_4.jpg)
+App Config looks like this:
+```bash
+{
+	"font": "../../data/arial.ttf",
+	"map": "../../data/maps/test_29_yandex_weighten_real_map",
+	"shadow": false,
+	"map_": "../../data/maps/test_08_low_res_simple_map",
+	"map__": "../../data/maps/test_10",
+	"map___": "../../data/maps/test_07_partially_blocked_map",
+	...
+```
+
+Note, that "map_", "map__", etc. are not really configuration properties. They are ignored during application run. Since there is no way to comment part of JSON file, I use underline in the property name so it can stay in config file, but not used.
+
+Map file looks like this:
+```bash
+25 50 150
+#########################
+#########################
+#########################
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+###...................###
+###.......#####.......###
+###.......#####.......###
+###...................###
+######.###########.######
+######.###########.######
+######.###########.######
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+###.......#####.......###
+######.###########.######
+#########################
+#########################
+#########################
+#########################
+2 4
+2
+6 6 4 20
+```
+
+This is one of the simplest examples that contain either blocked or not blocked cells. I have prepared a lot of various examples of input parameters and test data. Starting from very small parts that let you to debug and learn the code, finishing by a huge piece of map (from the real existing city) that allow us to measure the performance of a Graph algorithm.
+
+When map contains only cells with binary state (either blocked or non-blocked), this basically means that any edge of a graph either exists or not.
+
+![Picture 3. A map consisting of cells in binary state (green or black).](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_1.jpg)
+
+But since I wanted to play with more Graph algorithms, and they all have their limitations, I decided to implement also a multi-color maps that can be represented by multi-weighted graphs.
+
+Every cell is colored and the color means that edge not only exists, but also applies some weight. So, edge might be blocked, half blocked, not blocked, ... you got the idea. 
+
+Thus, I have implemented multi-color maps that look more joyful and look like a game-ready.
+
+![Picture 4. Multi-color map represented with multi-weighted graph.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_3.jpg)
+
+As a challenge, now we should handle maps with very flexible configuration. RectangularMap contains a lot of logic inside, including all the graph algorithms and even more than needed (because I like to play with things, even if it's not particularly useful for now). 
+
+I didn't polish all the code and didn't get it ideal enough, sorry about some commented lines there and maybe some dirty code...it's all way of learning :).
+
+![Picture 5. Map class diagram.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_7.jpg)
+
+There is also a Focus feature that allows to render only particular part of a map. It changes focus by re-rendering the necessary part using Observer pattern when user presses the PgDown or PgUp buttons. It is pretty easy to improve this feature and implement "Zoom" functionality. Take it as a home work, if you like it.
+
+![Picture 6. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
+
+# Run and play
+
+I belive, the most joyful part is just running and playing with this little application. You can do a lot of experiments by using various map files as input parameters with different test data. 
+
+Application renders map according to the configuration file. It also finds the path between the start and one nearest order. It's not yet done, but it is easy to implement reading all the rest of orders available in map configuration files and execute path finding to all of them.
+
+![Picture 7. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_2.jpg)
+
+Some of the configuration files contain more complex maps from really existing cities.
+
+![Picture 8. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_0.jpg)
+
+Based on the cells found in the map configuration files, application will treat map as a weighted or non-weighted graph and will select the algorithm. It's easy to see the difference between BFS and A-Star performance.
+
+![Picture 9. Comparing performance of A-Star over BFS.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_4.jpg)
 
 # Links
 
