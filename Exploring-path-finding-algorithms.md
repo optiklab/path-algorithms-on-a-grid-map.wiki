@@ -1,4 +1,4 @@
-# Exploring path finding algorithms for WallE
+# Exploring path finding algorithms for Wall-E
 ---------------------------------------------
 # Intro
 
@@ -70,9 +70,9 @@ But because of a grid, it is easy to represent map as a graph using one way or o
 
 ![Picture 1. Graphs representation classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_5.jpg)
 
-To split the logic and responsibility I have a Navigator entity that is responsible for executing path finding according to the orders and tasks configuration that is specified via AppConfig file and related map files.
+To split the logic and responsibility I have a [Navigator](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/application/path-algorithms-on-a-grid-map/src/map/navigator.cpp) entity that is responsible for executing path finding according to the orders and tasks configuration that is specified via [App Config](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/appConfig.json) file and related map files.
 
-![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
+![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_7.jpg)
 
 [App Config](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/appConfig.json) looks like this:
 ```bash
@@ -373,7 +373,11 @@ private:
 ```
 There is also some fun features like a Focus feature that allows to render only particular part of a map. It changes focus by re-rendering the necessary part using [Observer pattern](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/application/path-algorithms-on-a-grid-map/src/utils/NotifyVisiblePartChanged.h) when user presses the PgDown or PgUp buttons. It is pretty easy to improve this feature and implement "Zoom" functionality. Take it as a home work, if you like it.
 
-![Picture 6. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg)
+![Picture 5. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
+
+Finally, classes diagram looks like this:
+
+![Picture 6. Map classes diagram.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg   )
 
 # Run and play
 
