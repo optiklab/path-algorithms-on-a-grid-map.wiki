@@ -134,37 +134,35 @@ typedef std::vector<std::vector<std::shared_ptr<Cell>>> Graph;
 > Interestingly enough, when we exploring grids it's not really necessary to use graphs at all. We are capable to traverse grid using BFS/DFS algorithms cell by cell without thinking about edges. See method [_GetPathByBFSOnGrid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L739).
 
 First, initialization code reads the file and converts it into [the grid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L147):
-
 ```C++
 bool RectangularMap::LoadMap(const std::string& filepath, bool shadow)
 {
-	...
-		// Fill the grid.
-		_verticesNumber = 0;
-		for (int row = 0; row < _height; row++)
-		{
-			...
+...
+  // Fill the grid.
+  _verticesNumber = 0;
+  for (int row = 0; row < _height; row++)
+  {
+    ...
 
-			for (int col = 0; col < _width; col++)
-			{
-				int x = col;
-				int y = row;
-				if (line[col] == BLOCK_CELL)
-				{
-					_grid[row][col] = std::make_shared<Cell>(x, y, line[col], blockColor, shadow, _scaleFactor);
-					_grid[row][col]->SetId(-1);
-				}
-				else
-				{
-					...
-				}
-			}
-		}
+    for (int col = 0; col < _width; col++)
+    {
+      int x = col;
+      int y = row;
+      if (line[col] == BLOCK_CELL)
+      {
+        _grid[row][col] = std::make_shared<Cell>(x, y, line[col], blockColor, shadow, _scaleFactor);
+        _grid[row][col]->SetId(-1);
+      }
+      else
+      {
+        ...
+      }
+    }
+  }
 
-		// Make a graph
- 		InitialiseGraph();
-	}
-	...
+  // Make a graph
+  InitialiseGraph();
+...
 }
 ```
 
@@ -172,38 +170,37 @@ Then, it creates an actual graph as [an adjacency list](https://github.com/optik
 ```C++
 void RectangularMap::InitialiseGraph()
 {
-  	MapBase::InitialiseGraph();
-	...
-		unordered_set<int> visited;
+  MapBase::InitialiseGraph();
+  ...
+  unordered_set<int> visited;
 
-		for (int rr = 0; rr < _grid.size(); rr++)
-		{
-			for (int cc = 0; cc < _grid[rr].size(); cc++)
-			{
-				if (_grid[rr][cc]->GetId() > -1)
-				{
-					for (int i = 0; i < 4; i++)
-					{
-						int r = rr + dr[i];
-						int c = cc + dc[i];
+  for (int rr = 0; rr < _grid.size(); rr++)
+  {
+    for (int cc = 0; cc < _grid[rr].size(); cc++)
+    {
+      if (_grid[rr][cc]->GetId() > -1)
+      {
+        for (int i = 0; i < 4; i++)
+        {
+          int r = rr + dr[i];
+          int c = cc + dc[i];
 
-						if (r >= 0 && c >= 0 && r < _width && c < _height &&
-							_grid[r][c]->GetId() > -1)
-						{
-							if (_isNegativeWeighten)
-							{
-								...
-							}
-							else
-							{
-								_adjacencyList[_grid[rr][cc]->GetId()].push_back(_grid[r][c]);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+          if (r >= 0 && c >= 0 && r < _width && c < _height &&
+              _grid[r][c]->GetId() > -1)
+          {
+            if (_isNegativeWeighten)
+            {
+              ...
+            }
+            else
+            {
+              _adjacencyList[_grid[rr][cc]->GetId()].push_back(_grid[r][c]);
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -212,10 +209,10 @@ Grid represenation is useful to draw on screen using SFML library. We can draw [
 ...
 for (int j = _visibleTopLeftY; j < _visibleBottomRightY; j++)
 {
-	for (int i = _visibleTopLeftX; i < _visibleBottomRightX; i++)
-	{
-		_grid[j][i]->Draw(_window, _scaleFactor);
-	}
+  for (int i = _visibleTopLeftX; i < _visibleBottomRightX; i++)
+  {
+    _grid[j][i]->Draw(_window, _scaleFactor);
+  }
 }
 ...
 sf::RectangleShape tile;
@@ -231,16 +228,16 @@ sf::Uint8* pixels = new sf::Uint8[_width * _height * 4];
 
 for (int j = _visibleTopLeftY; j < _visibleBottomRightY; j++)
 {
-	for (int i = _visibleTopLeftX; i < _visibleBottomRightX; i++)
-	{
-		int index = (_grid[j][i]->GetY() * _width + _grid[j][i]->GetX());
+  for (int i = _visibleTopLeftX; i < _visibleBottomRightX; i++)
+  {
+    int index = (_grid[j][i]->GetY() * _width + _grid[j][i]->GetX());
 
-		sf::Color color = _grid[j][i]->GetColor();
-		pixels[index * 4] = color.r;
-		pixels[index * 4 + 1] = color.g;
-		pixels[index * 4 + 2] = color.b;
-		pixels[index * 4 + 3] = color.a;
-	}
+    sf::Color color = _grid[j][i]->GetColor();
+    pixels[index * 4] = color.r;
+    pixels[index * 4 + 1] = color.g;
+    pixels[index * 4 + 2] = color.b;
+    pixels[index * 4 + 3] = color.a;
+  }
 }
 
 sf::Texture texture;
@@ -261,44 +258,44 @@ SFML library makes it very easy to handle keyboard events:
 ...
 while (window.isOpen())
 {
-	Event event;
-	while (window.pollEvent(event))
-	{
-		if (event.type == Event::Closed)
-			window.close();
+  Event event;
+  while (window.pollEvent(event))
+  {
+    if (event.type == Event::Closed)
+      window.close();
 
-		if (event.type == Event::KeyPressed)
-		{
-			if (event.key.code == Keyboard::Space)
-			{
-				if (navigator->IsReady())
-				{
-					navigator->Navigate(); // Finding route between two points
-				}
-				else
-				{
-					if (map->IsReady()) // If we already loaded the map, next SPACE press runs the routing
-					{
-						skipReRendering = true;
-						if (navigator->LoadTasks(filepath)) // Load start and end points
-						{
-							navigator->SetMap(map);
-						}
-					}
-					else // Draw map
-					{
-						drawLoading(window, font);
-						if (!map->LoadMap(filepath, shadowed))
-						{
-							return 0;
-						}
-						drawProcessing(window, font);
-					}
-				}
-			}
-			...
-		}
-	}
+    if (event.type == Event::KeyPressed)
+    {
+      if (event.key.code == Keyboard::Space)
+      {
+        if (navigator->IsReady())
+        {
+          navigator->Navigate(); // Finding route between two points
+        }
+        else
+        {
+          if (map->IsReady()) // If we already loaded the map, next SPACE press runs the routing
+          {
+            skipReRendering = true;
+            if (navigator->LoadTasks(filepath)) // Load start and end points
+            {
+              navigator->SetMap(map);
+            }
+          }
+          else // Draw map
+          {
+            drawLoading(window, font);
+            if (!map->LoadMap(filepath, shadowed))
+            {
+              return 0;
+            }
+            drawProcessing(window, font);
+          }
+        }
+        ...
+      }
+    }
+  }
 }
 ```
 
@@ -325,50 +322,49 @@ Sorry about some commented lines there and there, maybe some dirty code...it's a
 class RectangularMap : public MapBase
 {
 public:
-	RectangularMap(int width, int height, shared_ptr<Focus> focus, RenderWindow& window);
-	virtual void InitialiseGraph();
-	virtual bool MapBase::LoadMap(const std::string& filepath, bool shadow);
-	virtual bool IsReady();
-	virtual void Draw() const;
-	virtual std::tuple<float, float, float, float> GetCoordinateBounds() const;
-	virtual std::vector<std::shared_ptr<Cell>> GetPath(int x1, int y1, int x2, int y2) const;
+  RectangularMap(int width, int height, shared_ptr<Focus> focus, RenderWindow& window);
+  virtual void InitialiseGraph();
+  virtual bool MapBase::LoadMap(const std::string& filepath, bool shadow);
+  virtual bool IsReady();
+  virtual void Draw() const;
+  virtual std::tuple<float, float, float, float> GetCoordinateBounds() const;
+  virtual std::vector<std::shared_ptr<Cell>> GetPath(int x1, int y1, int x2, int y2) const;
 
 private:
-	void _Scale(int width, int height);
+  void _Scale(int width, int height);
 
-	/// <summary>
-	/// BFS works only for non-weightened graphs, which is exactly what I have here in the Grid 
-	/// defined in some files where I have only 2 states: block and grass.
-	/// Additionally, I converted grid into Adjacency List and trying to use it to find the path.
-	/// </summary>
-	std::vector<std::shared_ptr<Cell>> _GetPathByBFSOnGraph(int x1, int y1, int x2, int y2) const;
-	std::vector<int> _RetrievePathCellIds(int destinationCellId, const vector<int> paths) const;
+  /// <summary>
+  /// BFS works only for non-weightened graphs, which is exactly what I have here in the Grid 
+  /// defined in some files where I have only 2 states: block and grass.
+  /// Additionally, I converted grid into Adjacency List and trying to use it to find the path.
+  /// </summary>
+  std::vector<std::shared_ptr<Cell>> _GetPathByBFSOnGraph(int x1, int y1, int x2, int y2) const;
+  std::vector<int> _RetrievePathCellIds(int destinationCellId, const vector<int> paths) const;
 
-	/// <summary>
-	/// BFS works only for non-weightened graphs, which is exactly what I have here in the Grid 
-	/// defined in some files where I have only 2 states: block and grass.
-	/// This method implements BFS right on the Grid, without using any other graph representation.
-	/// </summary>
-	std::vector<std::shared_ptr<Cell>> _GetPathByBFSOnGrid(int x1, int y1, int x2, int y2) const;
+  /// <summary>
+  /// BFS works only for non-weightened graphs, which is exactly what I have here in the Grid 
+  /// defined in some files where I have only 2 states: block and grass.
+  /// This method implements BFS right on the Grid, without using any other graph representation.
+  /// </summary>
+  std::vector<std::shared_ptr<Cell>> _GetPathByBFSOnGrid(int x1, int y1, int x2, int y2) const;
 
-	/// <summary>
-	/// Single source shortest path algorithm for weighten graphs that cannot deal with negative weights.
-	/// O((E+V)log(V))
-	/// </summary>
-	std::vector<std::shared_ptr<Cell>> _GetPathByDijkstra(int x1, int y1, int x2, int y2) const;
+  /// <summary>
+  /// Single source shortest path algorithm for weighten graphs that cannot deal with negative weights.
+  /// O((E+V)log(V))
+  /// </summary>
+  std::vector<std::shared_ptr<Cell>> _GetPathByDijkstra(int x1, int y1, int x2, int y2) const;
 
-	/// <summary>
-	/// Single source shortest path algorithm for weighten graphs with additional heuristic to speed up search.
-	/// However, it still cannot deal with negative weights.
-	/// </summary>
-	std::vector<std::shared_ptr<Cell>> _GetPathByAStar(int x1, int y1, int x2, int y2) const;
+  /// <summary>
+  /// Single source shortest path algorithm for weighten graphs with additional heuristic to speed up search.
+  /// However, it still cannot deal with negative weights.
+  /// </summary>
+  std::vector<std::shared_ptr<Cell>> _GetPathByAStar(int x1, int y1, int x2, int y2) const;
 
-	/// <summary>
-	/// Single source shortest path algorithm for weighten graphs that easily handles Negative-weights in a graph.
-	/// Works using adjacency list. O((E*V)) - worse than Dijkstra.
-	/// </summary>
-	std::tuple<bool, std::vector<std::shared_ptr<Cell>>> _GetPathByBellmanFord(int x1, int y1, int x2, int y2) const;
-
+  /// <summary>
+  /// Single source shortest path algorithm for weighten graphs that easily handles Negative-weights in a graph.
+  /// Works using adjacency list. O((E*V)) - worse than Dijkstra.
+  /// </summary>
+  std::tuple<bool, std::vector<std::shared_ptr<Cell>>> _GetPathByBellmanFord(int x1, int y1, int x2, int y2) const;
 ...
 };
 ```
