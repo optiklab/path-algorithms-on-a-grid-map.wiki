@@ -1,12 +1,14 @@
+# Exploring path finding algorithms for WallE
+---------------------------------------------
 # Intro
 
 As someone who is not a professional game developer, I have always been curious about different concepts and enjoy exploring topics that are not directly related to my daily routine. 
 
 Throughout my career, I have often found myself working on small game projects that allow me to practice and learn various problem-solving techniques.
 
-While I may not always finish and polish the games I work on, I have found that there is a wealth of knowledge to be gained from the process, even if the game remains incomplete. These projects have exposed me to a range of interesting challenges, including geometric calculations of polygons, state machines, sorting algorithms, rendering techniques (such as z-buffering), entity modeling, file and database manipulation, and working with various graphic libraries (such as XNA, OpenGL, OpenGL ES, GL, WebGL, SDL, SFML, etc.).
+While I may not always finish and polish the games I work on, I have found that there is a wealth of knowledge to be gained from the process, even if the game remains incomplete. These projects have exposed me to a range of interesting challenges, including geometric calculations of polygons, state machines, sorting algorithms, rendering techniques, entity modeling, file and database manipulation, and working with various graphic libraries (such as XNA, OpenGL, OpenGL ES, GL, WebGL, SDL, SFML, etc.).
 
-What I find even more fascinating is the realization that game programming concepts have applications beyond game development itself. They can intersect with areas such as robotics and self-driving technologies.
+What I find even more fascinating is the realization that game programming concepts have applications beyond game development itself. They can intersect with areas such as, for example, robotics and self-driving technologies.
 
 # The story behind
 
@@ -70,7 +72,7 @@ But because of a grid, it is easy to represent map as a graph using one way or o
 
 To split the logic and responsibility I have a Navigator entity that is responsible for executing path finding according to the orders and tasks configuration that is specified via AppConfig file and related map files.
 
-![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg)
+![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
 
 [App Config](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/appConfig.json) looks like this:
 ```bash
@@ -134,6 +136,7 @@ typedef std::vector<std::vector<std::shared_ptr<Cell>>> Graph;
 > Interestingly enough, when we exploring grids it's not really necessary to use graphs at all. We are capable to traverse grid using BFS/DFS algorithms cell by cell without thinking about edges. See method [_GetPathByBFSOnGrid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L739).
 
 First, initialization code reads the file and converts it into [the grid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L147):
+
 ```C++
 bool RectangularMap::LoadMap(const std::string& filepath, bool shadow)
 {
@@ -368,14 +371,9 @@ private:
 ...
 };
 ```
-
-I hope class diagram would make it easier to explore:
-
-![Picture 5. Map class diagram.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_7.jpg)
-
 There is also some fun features like a Focus feature that allows to render only particular part of a map. It changes focus by re-rendering the necessary part using [Observer pattern](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/application/path-algorithms-on-a-grid-map/src/utils/NotifyVisiblePartChanged.h) when user presses the PgDown or PgUp buttons. It is pretty easy to improve this feature and implement "Zoom" functionality. Take it as a home work, if you like it.
 
-![Picture 6. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
+![Picture 6. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg)
 
 # Run and play
 
