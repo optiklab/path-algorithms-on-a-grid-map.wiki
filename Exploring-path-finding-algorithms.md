@@ -72,7 +72,7 @@ To split the logic and responsibility I have a Navigator entity that is responsi
 
 ![Picture 2. Configuration classes.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg)
 
-App Config looks like this:
+[App Config](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/appConfig.json) looks like this:
 ```bash
 {
 	"font": "../../data/arial.ttf",
@@ -86,7 +86,7 @@ App Config looks like this:
 
 Note, that "map_", "map__", etc. are not really configuration properties. They are ignored during application run. Since there is no way to comment part of JSON file, I use underline in the property name so it can stay in config file, but not used.
 
-Map file looks like this:
+[Map file](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_12_low_res_complex_map) looks like this:
 ```bash
 25 50 150
 #########################
