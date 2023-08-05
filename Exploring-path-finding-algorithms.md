@@ -58,7 +58,7 @@ Next, you will be provided with two natural numbers: T and D (T â‰¤ 100,000, D â
 
 Your task is to visualize the map and the optimal routes using the SFML graphics library.
 
-# Classes hierarchy
+# Modelling the maps
 
 I'm fun of maps represented as a grid of cells. Thus, I prefer to render all the results and map itself as a grid on cell by cell basis.
 
