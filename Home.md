@@ -406,14 +406,16 @@ Classes diagram looks like this:
 
 # Run and play
 
-I belive, the most joyful part is just running and playing with this little application. You can do a lot of experiments by using various map files as input parameters with different test data. 
+I believe, the most joyful part is just running this little application, playing with variations of its configuration and algorithms. You can do a lot of experiments by using various map files as input parameters with different test data as well as change the logic in the code. 
 
-Application renders map according to the configuration file. It also finds the path between the start and one nearest order. It's not yet done, but it is easy to implement reading all the rest of orders available in map configuration files and execute path finding to all of them.
+After start you need to press SPACE an application will render map according to the configuration file and it makes a lot of sense to start exploring from simplest test cases moving forward to the most complex one. 
+
+Pressing SPACE one more time executes the routing algorithms and finds path between the start and one nearest order. BTW It's not yet done, but it is easy to implement reading all the rest of orders available in map configuration files and execute path finding to all of them.
 
 Here is route found on map defined by file [test_18_yandex_super_high_res](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_18_yandex_super_high_res):
 ![Picture 7. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_2.jpg)
 
-Some of the configuration files contain more complex maps from really existing cities, like [test_29_yandex_weighten_real_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_29_yandex_weighten_real_map):
+It also capable to find routes in the maps that are simulating existing cities, like [test_29_yandex_weighten_real_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_29_yandex_weighten_real_map):
 
 ![Picture 8. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_0.jpg)
 
