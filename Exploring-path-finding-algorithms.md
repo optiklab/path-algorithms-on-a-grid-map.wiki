@@ -1,3 +1,5 @@
+# Exploring path finding algorithms for WallE
+---------------------------------------------
 # Intro
 
 As someone who is not a professional game developer, I have always been curious about different concepts and enjoy exploring topics that are not directly related to my daily routine. 
@@ -133,7 +135,7 @@ typedef std::vector<std::vector<std::shared_ptr<Cell>>> Graph;
 
 > Interestingly enough, when we exploring grids it's not really necessary to use graphs at all. We are capable to traverse grid using BFS/DFS algorithms cell by cell without thinking about edges. See method [_GetPathByBFSOnGrid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L739).
 
-First, initialization code reads the file and converts it into [the grid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L147):
+First, initialization code reads the file and converts it into [the grid](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L147) row by row and column by column:
 
 ```C++
 bool RectangularMap::LoadMap(const std::string& filepath, bool shadow)
@@ -144,15 +146,14 @@ bool RectangularMap::LoadMap(const std::string& filepath, bool shadow)
   for (int row = 0; row < _height; row++)
   {
     ...
-
     for (int col = 0; col < _width; col++)
     {
       int x = col;
       int y = row;
       if (line[col] == BLOCK_CELL)
       {
+	    // Create a shared pointer here to safely pass pointers between the classes.
         _grid[row][col] = std::make_shared<Cell>(x, y, line[col], blockColor, shadow, _scaleFactor);
-        _grid[row][col]->SetId(-1);
       }
       else
       {
@@ -250,6 +251,8 @@ sprite.setScale(cellSize, cellSize);
 _window.draw(sprite);
 ```
 
+Finally, it looks like this (example from file [test_25_xmax](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_25_xmax))::
+
 ![Picture 3. A map consisting of cells in binary state (green or black).](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_1.jpg)
 
 Because I wanted all of that to be controlled by user  with keyboard, I left all the user-behavior logic in the [main.cpp](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/main.cpp#L33).
@@ -304,9 +307,9 @@ while (window.isOpen())
 
 I wanted to play with more Graph algorithms, and they all have their limitations, so I decided to implement also a multi-color maps that can be represented by multi-weighted graphs.
 
-Every cell is colored and the color means that edge not only exists, but also applies some weight. So, edge might be blocked, half blocked, not blocked, ... you got the idea. 
+Every cell is colored and the color means that edge not only exists, but also applies some weight (or fee, or fine, you name it). So, edge might be blocked, half blocked, not blocked, ... you got the idea. 
 
-Thus, I have implemented multi-color maps that look more joyful and look like a game-ready.
+Thus, I have implemented multi-color maps that look more joyful and look like a game-ready (example from file [test_31_multi_weight_graph_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_31_multi_weight_graph_map)):
 
 ![Picture 4. Multi-color map represented with multi-weighted graph.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_3.jpg)
 
@@ -371,9 +374,10 @@ private:
 ```
 There is also some fun features like a Focus feature that allows to render only particular part of a map. It changes focus by re-rendering the necessary part using [Observer pattern](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/application/path-algorithms-on-a-grid-map/src/utils/NotifyVisiblePartChanged.h) when user presses the PgDown or PgUp buttons. It is pretty easy to improve this feature and implement "Zoom" functionality. Take it as a home work, if you like it.
 
+Focus feature with map file [test_29_yandex_weighten_real_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_29_yandex_weighten_real_map) in work:
 ![Picture 5. Focus feature in work.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_8.jpg)
 
-Finally, classes diagram looks like this:
+Classes diagram looks like this:
 
 ![Picture 6. Map classes diagram.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_6.jpg   )
 
@@ -383,13 +387,16 @@ I belive, the most joyful part is just running and playing with this little appl
 
 Application renders map according to the configuration file. It also finds the path between the start and one nearest order. It's not yet done, but it is easy to implement reading all the rest of orders available in map configuration files and execute path finding to all of them.
 
+Here is route found on map defined by file [test_18_yandex_super_high_res](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_18_yandex_super_high_res):
 ![Picture 7. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_2.jpg)
 
-Some of the configuration files contain more complex maps from really existing cities.
+Some of the configuration files contain more complex maps from really existing cities, like [test_29_yandex_weighten_real_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_29_yandex_weighten_real_map):
 
 ![Picture 8. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_0.jpg)
 
-Based on the cells found in the map configuration files, application will treat map as a weighted or non-weighted graph and will select the algorithm. It's easy to see the difference between BFS and A-Star performance.
+Finding efficient paths between two coordinates becomes challenging for algorithms like BFS, but can be easily done by A-star.
+
+Based on the cells found in the map configuration files, application will treat map as a weighted or non-weighted graph and will select the right algorithm for it (and you can easily change this as well). It's easy to see the difference between BFS and A-Star performance:
 
 ![Picture 9. Comparing performance of A-Star over BFS.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_4.jpg)
 
