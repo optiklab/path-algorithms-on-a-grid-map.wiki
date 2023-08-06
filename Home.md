@@ -332,6 +332,10 @@ Thus, I have implemented multi-color maps that look more joyful and look like a 
 
 ![Picture 4. Multi-color map represented with multi-weighted graph.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_3.jpg)
 
+Some of the configuration files contain more complex maps from really existing cities, like [test_29_yandex_weighten_real_map](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_29_yandex_weighten_real_map):
+
+![Picture 8. Testing algorithms.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_0.jpg)
+
 As a challenge, now we should handle maps with very flexible configuration. [RectangularMap.cpp](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp) essentially contains a lot of logic inside, including all the graph algorithms and even more than needed (because I like to play with things, even if it's not particularly useful for now). 
 
 I have implemented [BFS#Line 598](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L598), [Dijkstra#Line 299](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L299), [A-Star#Line 356](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L356), [Bellman-Ford#Line 428](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/map/rectangularmap.cpp#L428) algorithms and a number of additional "utility" algorithms like Topological Sort, Single Source Path, that are not useful for the current application state (because they work on Directly Acyclic Graphs, which are not type of Graphs I currently use), but I have some ideas to use it in future improvements.
