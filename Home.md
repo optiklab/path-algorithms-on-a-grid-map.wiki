@@ -274,11 +274,10 @@ And a map renderred with SFML looks like this:
 
 ![Picture 3. A map consisting of cells in binary state (green or black).](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_1.jpg)
 
-Because I wanted all of that to be controlled by user  with keyboard, I left all the user-behavior logic in the [main.cpp](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/main.cpp#L33).
+Because I wanted all of that to be controlled by user  with keyboard, I left all the user-behavior logic in the [main.cpp](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/720f43e5bbcad4eefc7d37e908df8f392a8e0761/application/path-algorithms-on-a-grid-map/src/main.cpp#L33). I like to call it “Controller” logic. 
 
 SFML library makes it very easy to handle keyboard events:
 ```C++
-...
 while (window.isOpen())
 {
   Event event;
@@ -287,39 +286,42 @@ while (window.isOpen())
     if (event.type == Event::Closed)
       window.close();
 
-    if (event.type == Event::KeyPressed)
+    if (event.type == Event::KeyPressed && event.key.code == Keyboard::Space)
     {
-      if (event.key.code == Keyboard::Space)
-      {
-        if (navigator->IsReady())
-        {
-          navigator->Navigate(); // Finding route between two points
-        }
-        else
-        {
-          if (map->IsReady()) // If we already loaded the map, next SPACE press runs the routing
-          {
-            skipReRendering = true;
-            if (navigator->LoadTasks(filepath)) // Load start and end points
-            {
-              navigator->SetMap(map);
-            }
-          }
-          else // Draw map
-          {
-            drawLoading(window, font);
-            if (!map->LoadMap(filepath, shadowed))
-            {
-              return 0;
-            }
-            drawProcessing(window, font);
-          }
-        }
-        ...
-      }
+      ... Do what you need here
     }
   }
 }
+```
+
+The main idea is user triggers (press of a SPACE button) reading the map file and renderring the map, and then by a second trigger (second press of a SPACE button) to load routing task and calculate the shortest path between two points on map:
+```C++
+...
+if (navigator->IsReady())
+{
+  navigator->Navigate(); // Finding route between two points
+}
+else
+{
+  if (map->IsReady()) // Second SPACE press runs the routing
+  {
+    skipReRendering = true;
+    if (navigator->LoadTasks(filepath))
+    {
+      navigator->SetMap(map);
+    }
+  }
+  else // Load and draw map
+  {
+    drawLoading(window, font);
+    if (!map->LoadMap(filepath, shadowed))
+    {
+      return 0;
+    }
+    drawProcessing(window, font);
+  }
+}
+...
 ```
 
 # We need to go deeper
