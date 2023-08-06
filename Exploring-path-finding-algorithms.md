@@ -1,5 +1,3 @@
-# Exploring path finding algorithms for WallE
----------------------------------------------
 # Intro
 
 As someone who is not a professional game developer, I have always been curious about different concepts and enjoy exploring topics that are not directly related to my daily routine. 
