@@ -249,7 +249,7 @@ sprite.setScale(cellSize, cellSize);
 _window.draw(sprite);
 ```
 
-Finally, let's see how a map defined by file [test_25_xmax](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_25_xmax)) would look like.
+Finally, let's see how a map defined by file [test_25_xmax](https://github.com/optiklab/path-algorithms-on-a-grid-map/blob/main/data/maps/test_25_xmax) would look like.
 
 Originally, file defines this:
 ```
@@ -418,6 +418,12 @@ Finding efficient paths between two coordinates becomes challenging for algorith
 Based on the cells found in the map configuration files, application will treat map as a weighted or non-weighted graph and will select the right algorithm for it (and you can easily change this as well). It's easy to see the difference between BFS and A-Star performance:
 
 ![Picture 9. Comparing performance of A-Star over BFS.](https://github.com/optiklab/optiklab.github.io/blob/master/img/yandex-rover/picture_4.jpg)
+
+# Final words
+
+With this I want to leave you alone and let you play with these code examples. I hope you will find it fascinating and will learn a lot from it.
+
+Stay tuned!
 
 # Links
 
